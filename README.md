@@ -59,7 +59,6 @@ thinking-graph/
 ├── schema/
 ├── astro.config.mjs
 ├── package.json
-├── wrangler.jsonc
 └── CLOUDFLARE.md
 ```
 

@@ -86,8 +86,7 @@ Node metadata repeated in the graph must match the canonical file: `id`, `title`
 ├── schema/
 ├── src/                 # replaceable Astro publishing layer
 ├── package.json
-├── astro.config.mjs
-└── wrangler.jsonc
+└── astro.config.mjs
 ```
 
 Generated `dist/` and `.astro/` are disposable and must not be committed. Static output includes `/`, `/thoughts/<id>/`, `/conversations/<id>/`, `/thoughts/`, `llms.txt`, `robots.txt`, `404.html`, assets, and sitemap files when `SITE_URL` is configured. Do not create empty placeholder folders.
@@ -349,7 +348,7 @@ When neat structure conflicts with provenance, preserve provenance. Optimize for
 
 **Cloudflare Pages** serves Astro's static output. Do not add SSR or `@astrojs/cloudflare` without a genuine runtime requirement.
 
-Canonical thought data: `graph.yaml`, `nodes/`, `conversations/`. Replaceable infrastructure: `src/`, `lib/`, `scripts/`, `tests/`, Astro configuration, package manifest, Wrangler configuration.
+Canonical thought data: `graph.yaml`, `nodes/`, `conversations/`. Replaceable infrastructure: `src/`, `lib/`, `scripts/`, `tests/`, Astro configuration, package manifest.
 
 ```bash
 npm test
@@ -360,7 +359,7 @@ npm run preview
 npm run deploy
 ```
 
-`npm test` runs dependency-free Node structural tests. `npm run check` runs tests and loads/validates the actual graph. `npm run build` checks the graph before `astro build`. `wrangler.jsonc` points manual Pages deployments to `./dist`.
+`npm test` runs dependency-free Node structural tests. `npm run check` runs tests and loads/validates the actual graph. `npm run build` checks the graph before `astro build`.
 
 For Pages settings, custom DNS, and the production `SITE_URL`, read [CLOUDFLARE.md](./CLOUDFLARE.md). Generated `dist/` and `.astro/` stay ignored.
 

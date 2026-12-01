@@ -26,6 +26,8 @@ graph.yaml + nodes/ + conversations/
 
 ## Cloudflare Pages project
 
+Keep the static build settings in the Pages dashboard so Cloudflare passes its production build variables to Astro.
+
 | Setting | Value |
 | --- | --- |
 | Pages project | `thinking-graph` |
