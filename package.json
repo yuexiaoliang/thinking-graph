@@ -12,7 +12,7 @@
     "dev": "astro dev",
     "build": "npm run check && astro build",
     "preview": "astro preview",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler pages deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",

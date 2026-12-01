@@ -347,7 +347,7 @@ When neat structure conflicts with provenance, preserve provenance. Optimize for
 
 ## 20. Build and deployment contract
 
-Target: **Astro static output served by Cloudflare Workers Static Assets**. Do not add SSR or `@astrojs/cloudflare` without a genuine runtime requirement.
+**Cloudflare Pages** serves Astro's static output. Do not add SSR or `@astrojs/cloudflare` without a genuine runtime requirement.
 
 Canonical thought data: `graph.yaml`, `nodes/`, `conversations/`. Replaceable infrastructure: `src/`, `lib/`, `scripts/`, `tests/`, Astro configuration, package manifest, Wrangler configuration.
 
@@ -360,9 +360,9 @@ npm run preview
 npm run deploy
 ```
 
-`npm test` runs dependency-free Node structural tests. `npm run check` runs tests and loads/validates the actual graph. `npm run build` checks the graph before `astro build`. `wrangler.jsonc` serves `./dist`.
+`npm test` runs dependency-free Node structural tests. `npm run check` runs tests and loads/validates the actual graph. `npm run build` checks the graph before `astro build`. `wrangler.jsonc` points manual Pages deployments to `./dist`.
 
-Workers Builds: build command `npm run build`; deploy command `npx wrangler deploy`; production branch `main`. Set `SITE_URL` to the final public origin for canonical URLs, sitemap, JSON-LD, and absolute llms.txt links. Generated `dist/` and `.astro/` stay ignored.
+For Pages settings, custom DNS, and the production `SITE_URL`, read [CLOUDFLARE.md](./CLOUDFLARE.md). Generated `dist/` and `.astro/` stay ignored.
 
 When changing publishing behavior, synchronize relevant code, README, and this contract. Update `CLOUDFLARE.md` as well when deployment configuration/behavior is affected; do not add documentation-only deployment claims unrelated to the actual change.
 
@@ -370,7 +370,7 @@ When changing publishing behavior, synchronize relevant code, README, and this c
 
 ## 21. Atomic Git commit and deployment contract
 
-Cloudflare builds are triggered by updates to `main`.
+Cloudflare Pages builds are triggered by updates to `main`.
 
 > **One logical change set = one Git commit = one main ref update = one Cloudflare build trigger.**
 

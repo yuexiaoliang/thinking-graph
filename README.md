@@ -112,15 +112,9 @@ npm run preview
 
 ## Cloudflare
 
-部署方式：**Cloudflare Workers Static Assets**。
+**Cloudflare Pages** 在 `main` 更新后运行 `npm run build`，将静态产物 `dist/` 发布到正式站点。 [thinking.yuexiaoliang.com](https://thinking.yuexiaoliang.com)
 
-```text
-Build command:  npm run build
-Deploy command: npx wrangler deploy
-Production branch: main
-```
-
-生产环境设置 `SITE_URL` 为最终公开域名，用于 canonical、JSON-LD、sitemap 与 llms.txt 绝对链接。详情见 [CLOUDFLARE.md](./CLOUDFLARE.md)。
+生产构建的 `SITE_URL` 用于生成 canonical、JSON-LD、sitemap 与 llms.txt 的绝对链接。域名和发布配置见 [CLOUDFLARE.md](./CLOUDFLARE.md)。
 
 ## 提交与部署原子性
 

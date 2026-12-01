@@ -1,8 +1,6 @@
-# Cloudflare deployment
+# Cloudflare Pages deployment
 
-The public site is an **Astro static site** deployed as **Cloudflare Workers Static Assets**.
-
-Astro is used only at build time. There is no SSR Worker and no Cloudflare adapter.
+Cloudflare Pages serves the Astro static site. [thinking.yuexiaoliang.com](https://thinking.yuexiaoliang.com)
 
 ## Build flow
 
@@ -23,39 +21,26 @@ graph.yaml + nodes/ + conversations/
      ├── _astro/
      └── 404.html
                 ↓
-     Cloudflare Static Assets
+         Cloudflare Pages
 ```
 
-## Cloudflare dashboard
-
-Repository:
-
-```text
-yuexiaoliang/thinking-graph
-```
-
-Recommended Workers Builds settings:
+## Cloudflare Pages project
 
 | Setting | Value |
 | --- | --- |
+| Pages project | `thinking-graph` |
+| GitHub repository | `yuexiaoliang/thinking-graph` |
 | Production branch | `main` |
 | Root directory | repository root |
 | Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
+| Build output directory | `dist` |
+| Pages hostname | `thinking-graph.pages.dev` |
 
-`wrangler.jsonc` already points Static Assets at `./dist`.
+Add `thinking.yuexiaoliang.com` under the project's Custom domains. In the Alibaba Cloud DNS zone for `yuexiaoliang.com`, set `thinking` to a CNAME pointing to `thinking-graph.pages.dev`.
 
 ## Production variable
 
-Set:
-
-```text
-SITE_URL=https://your-public-domain.example
-```
-
-Use the final public origin with no path.
-
-This enables:
+Set `SITE_URL=https://thinking.yuexiaoliang.com` in the project's production build variables. Astro uses it to generate the following metadata.
 
 - canonical URLs;
 - Open Graph page URLs;
@@ -64,7 +49,7 @@ This enables:
 - the sitemap line in `robots.txt`;
 - absolute links in `llms.txt`.
 
-Without `SITE_URL`, the site still builds and serves correctly, but it deliberately does not invent a production origin or sitemap.
+Local builds can omit `SITE_URL` when a production origin is unnecessary.
 
 ## UI release checks
 
@@ -88,13 +73,15 @@ npm run build
 npm run preview
 ```
 
-Manual deploy:
+For a manual production deployment from an authenticated Wrangler session, run the following command.
 
 ```bash
-npm run deploy
+SITE_URL=https://thinking.yuexiaoliang.com npm run deploy -- --branch main
 ```
 
 ## Build trigger hygiene
+
+Builds are disabled on the legacy Worker. Its last deployment is available for rollback at `thinking-graph.helpr.chat`.
 
 `main` is the release boundary:
 
